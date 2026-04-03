@@ -58,95 +58,80 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
-      <ScrollView contentContainerStyle={s.scroll}>
+      <StatusBar barStyle="light-content" backgroundColor="#111" />
+      <ScrollView style={s.scroll} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
 
-        {/* Header */}
         <View style={s.header}>
-          <Text style={s.headerTitle}>Settings</Text>
-          <Text style={s.headerSub}>Customize your tracker</Text>
+          <Text style={s.dateText}>Customize</Text>
+          <Text style={s.titleText}>Settings</Text>
         </View>
 
-        {/* Goal setting */}
-        <View style={s.section}>
-          <Text style={s.sectionTitle}>DAILY CALORIE GOAL</Text>
-          <View style={s.card}>
-            <Text style={s.label}>Target kcal / day</Text>
-            <Text style={s.hint}>For a cut, aim 300–500 kcal below your maintenance.</Text>
-            <View style={s.row}>
-              <TextInput
-                style={s.input}
-                value={goal}
-                onChangeText={setGoal}
-                keyboardType="numeric"
-                maxLength={4}
-              />
-              <Text style={s.unit}>kcal</Text>
-              <TouchableOpacity
-                style={[s.saveBtn, saved && s.savedBtn]}
-                onPress={saveGoal}
-              >
-                <Text style={s.saveBtnText}>{saved ? 'Saved!' : 'Save'}</Text>
-              </TouchableOpacity>
-            </View>
+        {/* Goal */}
+        <View style={s.card}>
+          <Text style={s.cardTitle}>DAILY CALORIE GOAL</Text>
+          <Text style={s.label}>Target kcal / day</Text>
+          <Text style={s.hint}>For a cut, aim 300–500 kcal below maintenance.</Text>
+          <View style={s.inputRow}>
+            <TextInput
+              style={s.input}
+              value={goal}
+              onChangeText={setGoal}
+              keyboardType="numeric"
+              maxLength={4}
+              placeholderTextColor="#444"
+            />
+            <Text style={s.unit}>kcal</Text>
+            <TouchableOpacity style={[s.saveBtn, saved && s.savedBtn]} onPress={saveGoal}>
+              <Text style={s.saveBtnText}>{saved ? 'Saved!' : 'Save'}</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
         {/* Cut guide */}
-        <View style={s.section}>
-          <Text style={s.sectionTitle}>CUT GUIDE</Text>
-          <View style={s.card}>
-            {[
-              { label: 'Sedentary', maint: '2000–2200', cut: '1500–1700' },
-              { label: 'Lightly active', maint: '2200–2500', cut: '1700–2000' },
-              { label: 'Active (gym)', maint: '2500–2800', cut: '2000–2300' },
-            ].map(row => (
-              <View key={row.label} style={s.guideRow}>
-                <Text style={s.guideLabel}>{row.label}</Text>
-                <View style={s.guideRight}>
-                  <Text style={s.guideMaint}>Maint: {row.maint}</Text>
-                  <Text style={s.guideCut}>Cut: {row.cut}</Text>
-                </View>
+        <View style={s.card}>
+          <Text style={s.cardTitle}>CUT GUIDE</Text>
+          {[
+            { label: 'Sedentary',       cut: '1500–1700' },
+            { label: 'Lightly active',  cut: '1700–2000' },
+            { label: 'Active (gym)',     cut: '2000–2300' },
+          ].map(row => (
+            <View key={row.label} style={s.guideRow}>
+              <Text style={s.guideLabel}>{row.label}</Text>
+              <Text style={s.guideCut}>{row.cut} kcal</Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Macro targets */}
+        <View style={s.card}>
+          <Text style={s.cardTitle}>MACRO TARGETS (CUT)</Text>
+          {[
+            { macro: 'Protein', target: '1.8–2.2g per kg bodyweight' },
+            { macro: 'Carbs',   target: '40–50% of total calories'   },
+            { macro: 'Fat',     target: '25–35% of total calories'   },
+          ].map(m => (
+            <View key={m.macro} style={s.macroRow}>
+              <View style={s.macroDot} />
+              <View>
+                <Text style={s.macroName}>{m.macro}</Text>
+                <Text style={s.macroTarget}>{m.target}</Text>
               </View>
-            ))}
-          </View>
+            </View>
+          ))}
         </View>
 
-        {/* Macros guide */}
-        <View style={s.section}>
-          <Text style={s.sectionTitle}>MACRO TARGETS (CUT)</Text>
-          <View style={s.card}>
-            {[
-              { macro: 'Protein', target: '1.8–2.2g per kg bodyweight', color: '#185FA5' },
-              { macro: 'Carbs', target: '40–50% of total calories', color: '#ba7517' },
-              { macro: 'Fat', target: '25–35% of total calories', color: '#993556' },
-            ].map(m => (
-              <View key={m.macro} style={s.macroRow}>
-                <View style={[s.macroDot, { backgroundColor: m.color }]} />
-                <View>
-                  <Text style={s.macroName}>{m.macro}</Text>
-                  <Text style={s.macroTarget}>{m.target}</Text>
-                </View>
-              </View>
-            ))}
-          </View>
+        {/* Data */}
+        <View style={s.card}>
+          <Text style={s.cardTitle}>DATA</Text>
+          <TouchableOpacity style={s.dangerRow} onPress={clearToday}>
+            <Text style={s.dangerText}>Clear today's log</Text>
+          </TouchableOpacity>
+          <View style={s.divider} />
+          <TouchableOpacity style={s.dangerRow} onPress={clearAll}>
+            <Text style={[s.dangerText, { color: '#ff6b6b' }]}>Reset all data</Text>
+          </TouchableOpacity>
         </View>
 
-        {/* Data management */}
-        <View style={s.section}>
-          <Text style={s.sectionTitle}>DATA</Text>
-          <View style={s.card}>
-            <TouchableOpacity style={s.dangerBtn} onPress={clearToday}>
-              <Text style={s.dangerBtnText}>Clear today's log</Text>
-            </TouchableOpacity>
-            <View style={s.divider} />
-            <TouchableOpacity style={s.dangerBtn} onPress={clearAll}>
-              <Text style={[s.dangerBtnText, { color: '#e24b4a' }]}>Reset all data</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Footer */}
         <Text style={s.footer}>HealthStack v1.0 · Built with React Native</Text>
 
       </ScrollView>
@@ -155,33 +140,30 @@ export default function SettingsScreen() {
 }
 
 const s = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#f3f3ef' },
-  scroll: { paddingBottom: 40 },
-  header: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 8 },
-  headerTitle: { fontSize: 24, fontWeight: '600', color: '#1a1a1a' },
-  headerSub: { fontSize: 13, color: '#888', marginTop: 2 },
-  section: { marginHorizontal: 16, marginBottom: 16 },
-  sectionTitle: { fontSize: 11, fontWeight: '600', color: '#999', letterSpacing: 0.8, marginBottom: 8 },
-  card: { backgroundColor: '#fff', borderRadius: 16, padding: 16, borderWidth: 0.5, borderColor: '#e0e0e0' },
-  label: { fontSize: 15, fontWeight: '500', color: '#1a1a1a', marginBottom: 4 },
-  hint: { fontSize: 12, color: '#aaa', marginBottom: 12 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  input: { backgroundColor: '#f5f5f3', borderRadius: 10, borderWidth: 0.5, borderColor: '#ddd', paddingHorizontal: 14, paddingVertical: 10, fontSize: 18, fontWeight: '600', color: '#1a1a1a', width: 90, textAlign: 'center' },
-  unit: { fontSize: 14, color: '#888' },
-  saveBtn: { flex: 1, backgroundColor: '#1a1a1a', borderRadius: 10, paddingVertical: 12, alignItems: 'center' },
-  savedBtn: { backgroundColor: '#3b6d11' },
-  saveBtnText: { color: '#fff', fontSize: 14, fontWeight: '500' },
-  guideRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 0.5, borderBottomColor: '#f0f0f0' },
-  guideLabel: { fontSize: 14, color: '#1a1a1a' },
-  guideRight: { alignItems: 'flex-end' },
-  guideMaint: { fontSize: 12, color: '#888' },
-  guideCut: { fontSize: 12, color: '#3b6d11', fontWeight: '500' },
-  macroRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 0.5, borderBottomColor: '#f0f0f0' },
-  macroDot: { width: 10, height: 10, borderRadius: 5 },
-  macroName: { fontSize: 14, fontWeight: '500', color: '#1a1a1a' },
-  macroTarget: { fontSize: 12, color: '#888', marginTop: 2 },
-  dangerBtn: { paddingVertical: 12 },
-  dangerBtnText: { fontSize: 15, color: '#1a1a1a' },
-  divider: { height: 0.5, backgroundColor: '#f0f0f0' },
-  footer: { textAlign: 'center', fontSize: 12, color: '#ccc', marginTop: 8 },
+  safe: { flex: 1, backgroundColor: '#111' },
+  scroll: { backgroundColor: '#111' },
+  header: { marginBottom: 20 },
+  dateText: { fontSize: 11, color: '#555', letterSpacing: 1, textTransform: 'uppercase' },
+  titleText: { fontSize: 24, fontWeight: '700', color: '#fff', marginTop: 2 },
+  card: { backgroundColor: '#1a1a1a', borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#2a2a2a' },
+  cardTitle: { fontSize: 10, color: '#555', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 14 },
+  label: { fontSize: 15, fontWeight: '600', color: '#fff', marginBottom: 4 },
+  hint: { fontSize: 12, color: '#444', marginBottom: 14 },
+  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  input: { backgroundColor: '#222', borderRadius: 12, borderWidth: 1, borderColor: '#2a2a2a', paddingHorizontal: 14, paddingVertical: 10, fontSize: 20, fontWeight: '700', color: '#fff', width: 90, textAlign: 'center' },
+  unit: { fontSize: 14, color: '#555' },
+  saveBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  savedBtn: { backgroundColor: '#2a2a2a' },
+  saveBtnText: { color: '#000', fontSize: 14, fontWeight: '700' },
+  guideRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#222' },
+  guideLabel: { fontSize: 14, color: '#aaa' },
+  guideCut: { fontSize: 14, color: '#fff', fontWeight: '600' },
+  macroRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#222' },
+  macroDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#fff' },
+  macroName: { fontSize: 14, fontWeight: '600', color: '#fff' },
+  macroTarget: { fontSize: 12, color: '#444', marginTop: 2 },
+  dangerRow: { paddingVertical: 13 },
+  dangerText: { fontSize: 15, color: '#aaa' },
+  divider: { height: 1, backgroundColor: '#222' },
+  footer: { textAlign: 'center', fontSize: 12, color: '#333', marginTop: 8 },
 });
