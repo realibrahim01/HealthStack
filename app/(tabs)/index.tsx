@@ -75,6 +75,7 @@ export default function App() {
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedFood, setSelectedFood] = useState(null);
   const [quantity, setQuantity] = useState('100');
+  const [selectedCategory, setSelectedCategory] = useState('Breakfast');
 
   useEffect(() => { loadData(); }, []);
 
@@ -106,6 +107,7 @@ export default function App() {
     setQuantity(isCountable ? '1' : '100');
     setSuggestions([]);
     setSearch('');
+    setSelectedCategory('Breakfast');
     setModalVisible(true);
   };
 
@@ -139,6 +141,7 @@ export default function App() {
       carbs: calcMacro('carbs'),
       fat: calcMacro('fat'),
       id: Date.now(),
+      category: selectedCategory,
     };
     const updated = [meal, ...meals];
     setMeals(updated);
@@ -258,7 +261,7 @@ export default function App() {
             <TouchableOpacity style={s.mealCard} onLongPress={() => removeMeal(item.id)}>
               <View style={s.mealLeft}>
                 <Text style={s.mealName}>{item.name}</Text>
-                <Text style={s.mealMacro}>{item.protein}g P · {item.carbs}g C · {item.fat}g F</Text>
+                <Text style={s.mealMacro}>{item.category} · {item.protein}g P · {item.carbs}g C · {item.fat}g F</Text>
               </View>
               <Text style={s.mealCal}>{item.cal}</Text>
             </TouchableOpacity>
@@ -275,6 +278,19 @@ export default function App() {
         <View style={s.modalOverlay}>
           <View style={s.modalCard}>
             <Text style={s.modalTitle}>{selectedFood?.name}</Text>
+            <View style={s.categoryRow}>
+              {['Breakfast', 'Lunch', 'Dinner', 'Snack'].map(cat => (
+                <TouchableOpacity
+                  key={cat}
+                  style={[s.catChip, selectedCategory === cat && s.catChipActive]}
+                  onPress={() => setSelectedCategory(cat)}
+                >
+                  <Text style={[s.catChipText, selectedCategory === cat && s.catChipTextActive]}>
+                    {cat}
+                  </Text>
+                </TouchableOpacity>
+                ))}
+              </View>
             <Text style={s.modalSub}>
               {isCountable(selectedFood?.unit)
                 ? `How many ${selectedFood?.unit}s?`
@@ -397,4 +413,9 @@ const s = StyleSheet.create({
   cancelBtnText: { fontSize: 15, color: '#888', fontWeight: '600' },
   confirmBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 14, paddingVertical: 14, alignItems: 'center' },
   confirmBtnText: { fontSize: 15, color: '#000', fontWeight: '700' },
+  categoryRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
+  catChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, backgroundColor: '#222', borderWidth: 1, borderColor: '#2a2a2a' },
+  catChipActive: { backgroundColor: '#fff' },
+  catChipText: { fontSize: 12, color: '#555', fontWeight: '500' },
+  catChipTextActive: { color: '#000' },
 });
