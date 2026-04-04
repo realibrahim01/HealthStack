@@ -76,6 +76,7 @@ export default function App() {
   const [selectedFood, setSelectedFood] = useState(null);
   const [quantity, setQuantity] = useState('100');
   const [selectedCategory, setSelectedCategory] = useState('Breakfast');
+  const [streak, setStreak] = useState(0);
 
   useEffect(() => { loadData(); }, []);
 
@@ -85,8 +86,26 @@ export default function App() {
       const savedMeals = await AsyncStorage.getItem('meals_' + TODAY_KEY());
       if (savedGoal) setGoal(parseInt(savedGoal));
       if (savedMeals) setMeals(JSON.parse(savedMeals));
+      const s = await calcStreak();
+      setStreak(s);
     } catch (e) {}
   };
+
+  const calcStreak = async () => {
+  let streak = 0;
+  let i = 1;
+  while (true) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = 'meals_' + d.toISOString().split('T')[0];
+    const meals = await AsyncStorage.getItem(key);
+    if (meals && JSON.parse(meals).length > 0) {
+      streak++;
+      i++;
+    } else break;
+  }
+  return streak;
+};
 
   const saveMeals = async (updatedMeals) => {
     await AsyncStorage.setItem('meals_' + TODAY_KEY(), JSON.stringify(updatedMeals));
@@ -185,6 +204,11 @@ export default function App() {
                   <Text style={s.dateText}>{today}</Text>
                   <Text style={s.titleText}>HealthStack</Text>
                 </View>
+                {streak > 0 && (
+                  <View style={s.streakBadge}>
+                    <Text style={s.streakText}>{streak}d streak</Text>
+                  </View>
+                )}
                 <View style={s.avatar}>
                   <Text style={s.avatarText}>I</Text>
                 </View>
@@ -418,4 +442,6 @@ const s = StyleSheet.create({
   catChipActive: { backgroundColor: '#fff' },
   catChipText: { fontSize: 12, color: '#555', fontWeight: '500' },
   catChipTextActive: { color: '#000' },
+  streakBadge: { backgroundColor: '#222', borderRadius: 20, paddingHorizontal: 12, paddingVertical: 6, borderWidth: 1, borderColor: '#2a2a2a', marginRight: 8 },
+  streakText: { fontSize: 12, color: '#fff', fontWeight: '600' },
 });
