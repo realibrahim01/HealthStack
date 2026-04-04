@@ -77,6 +77,7 @@ export default function App() {
   const [quantity, setQuantity] = useState('100');
   const [selectedCategory, setSelectedCategory] = useState('Breakfast');
   const [streak, setStreak] = useState(0);
+  const [water, setWater] = useState(0);
 
   useEffect(() => { loadData(); }, []);
 
@@ -84,10 +85,15 @@ export default function App() {
     try {
       const savedGoal = await AsyncStorage.getItem('cal_goal');
       const savedMeals = await AsyncStorage.getItem('meals_' + TODAY_KEY());
+      const saveWater = async (ml) => {
+        await AsyncStorage.setItem('water_' + TODAY_KEY(), String(ml));
+      };
       if (savedGoal) setGoal(parseInt(savedGoal));
       if (savedMeals) setMeals(JSON.parse(savedMeals));
       const s = await calcStreak();
       setStreak(s);
+      const savedWater = await AsyncStorage.getItem('water_' + TODAY_KEY());
+      if (savedWater) setWater(parseInt(savedWater));
     } catch (e) {}
   };
 
@@ -276,6 +282,41 @@ export default function App() {
                 )}
               </View>
 
+              <View style={s.card}>
+                <Text style={s.cardTitle}>WATER INTAKE</Text>
+                <View style={s.waterRow}>
+                  <Text style={s.waterVal}>{water}<Text style={s.waterUnit}> ml</Text></Text>
+                  <Text style={s.waterGoal}>/ 3000 ml</Text>
+                </View>
+                <View style={s.progressBg}>
+                  <View style={[s.progressFill, {
+                    width: Math.min(100, Math.round((water / 3000) * 100)) + '%',
+                    backgroundColor: water >= 3000 ? '#4fc3f7' : '#fff'
+                  }]} />
+                </View>
+                <View style={s.waterBtns}>
+                  {[150, 250, 500].map(ml => (
+                    <TouchableOpacity
+                      key={ml}
+                      style={s.waterBtn}
+                      onPress={async () => {
+                        const updated = water + ml;
+                        setWater(updated);
+                        await saveWater(updated);
+                      }}
+                    >
+                      <Text style={s.waterBtnText}>+{ml}ml</Text>
+                    </TouchableOpacity>
+                  ))}
+                  <TouchableOpacity
+                    style={[s.waterBtn, { borderColor: '#ff6b6b' }]}
+                    onPress={async () => { setWater(0); await saveWater(0); }}
+                  >
+                    <Text style={[s.waterBtnText, { color: '#ff6b6b' }]}>Reset</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+
               {meals.length > 0 && (
                 <Text style={s.mealsHeader}>TODAY'S MEALS</Text>
               )}
@@ -444,4 +485,11 @@ const s = StyleSheet.create({
   catChipTextActive: { color: '#000' },
   streakBadge: { backgroundColor: '#222', borderRadius: 20, paddingHorizontal: 12, paddingVertical: 6, borderWidth: 1, borderColor: '#2a2a2a', marginRight: 8 },
   streakText: { fontSize: 12, color: '#fff', fontWeight: '600' },
+  waterRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginBottom: 10 },
+  waterVal: { fontSize: 32, fontWeight: '700', color: '#fff' },
+  waterUnit: { fontSize: 14, color: '#555', fontWeight: '400' },
+  waterGoal: { fontSize: 13, color: '#444' },
+  waterBtns: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  waterBtn: { flex: 1, backgroundColor: '#222', borderRadius: 10, paddingVertical: 10, alignItems: 'center', borderWidth: 1, borderColor: '#2a2a2a' },
+  waterBtnText: { fontSize: 12, color: '#fff', fontWeight: '600' },
 });
