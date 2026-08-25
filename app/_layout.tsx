@@ -29,10 +29,10 @@ export default function RootLayout() {
       Animated.delay(1000),
       Animated.timing(screenOpacity, { toValue: 0, duration: 600, useNativeDriver: true }),
     ]).start(() => setSplashDone(true));
-  }, []);
+  }, [bar1Width, bar2Width, bar3Width, screenOpacity, tagOpacity, textOpacity]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#1a1a1a' }}>
+    <View style={{ flex: 1, backgroundColor: '#13231D' }}>
       {!splashDone && (
         <Animated.View style={[s.splash, { opacity: screenOpacity }]}>
           <View style={s.barsWrap}>
@@ -59,7 +59,7 @@ export default function RootLayout() {
 const s = StyleSheet.create({
   splash: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#13231D',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -71,7 +71,7 @@ const s = StyleSheet.create({
   bar: {
     height: 14,
     borderRadius: 4,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#20B486',
   },
   appName: {
     fontSize: 32,

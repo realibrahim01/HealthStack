@@ -58,7 +58,7 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#111" />
+      <StatusBar barStyle="dark-content" backgroundColor="#F7F3EA" />
       <ScrollView style={s.scroll} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
 
         <View style={s.header}>
@@ -78,7 +78,7 @@ export default function SettingsScreen() {
               onChangeText={setGoal}
               keyboardType="numeric"
               maxLength={4}
-              placeholderTextColor="#444"
+              placeholderTextColor="#9A9387"
             />
             <Text style={s.unit}>kcal</Text>
             <TouchableOpacity style={[s.saveBtn, saved && s.savedBtn]} onPress={saveGoal}>
@@ -124,11 +124,11 @@ export default function SettingsScreen() {
         <View style={s.card}>
           <Text style={s.cardTitle}>DATA</Text>
           <TouchableOpacity style={s.dangerRow} onPress={clearToday}>
-            <Text style={s.dangerText}>Clear today's log</Text>
+            <Text style={s.dangerText}>Clear today log</Text>
           </TouchableOpacity>
           <View style={s.divider} />
           <TouchableOpacity style={s.dangerRow} onPress={clearAll}>
-            <Text style={[s.dangerText, { color: '#ff6b6b' }]}>Reset all data</Text>
+            <Text style={[s.dangerText, { color: '#D94841' }]}>Reset all data</Text>
           </TouchableOpacity>
         </View>
 
@@ -140,30 +140,30 @@ export default function SettingsScreen() {
 }
 
 const s = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#111' },
-  scroll: { backgroundColor: '#111' },
+  safe: { flex: 1, backgroundColor: '#F7F3EA' },
+  scroll: { backgroundColor: '#F7F3EA' },
   header: { marginBottom: 20 },
-  dateText: { fontSize: 11, color: '#555', letterSpacing: 1, textTransform: 'uppercase' },
-  titleText: { fontSize: 24, fontWeight: '700', color: '#fff', marginTop: 2 },
-  card: { backgroundColor: '#1a1a1a', borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#2a2a2a' },
-  cardTitle: { fontSize: 10, color: '#555', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 14 },
-  label: { fontSize: 15, fontWeight: '600', color: '#fff', marginBottom: 4 },
-  hint: { fontSize: 12, color: '#444', marginBottom: 14 },
+  dateText: { fontSize: 11, color: '#7F8B85', letterSpacing: 1, textTransform: 'uppercase', fontWeight: '700' },
+  titleText: { fontSize: 28, fontWeight: '900', color: '#13231D', marginTop: 2 },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#E9E2D6' },
+  cardTitle: { fontSize: 10, color: '#7F8B85', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 14, fontWeight: '800' },
+  label: { fontSize: 15, fontWeight: '800', color: '#13231D', marginBottom: 4 },
+  hint: { fontSize: 12, color: '#7F8B85', marginBottom: 14, fontWeight: '600' },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  input: { backgroundColor: '#222', borderRadius: 12, borderWidth: 1, borderColor: '#2a2a2a', paddingHorizontal: 14, paddingVertical: 10, fontSize: 20, fontWeight: '700', color: '#fff', width: 90, textAlign: 'center' },
-  unit: { fontSize: 14, color: '#555' },
-  saveBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
-  savedBtn: { backgroundColor: '#2a2a2a' },
-  saveBtnText: { color: '#000', fontSize: 14, fontWeight: '700' },
-  guideRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#222' },
-  guideLabel: { fontSize: 14, color: '#aaa' },
-  guideCut: { fontSize: 14, color: '#fff', fontWeight: '600' },
-  macroRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#222' },
-  macroDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#fff' },
-  macroName: { fontSize: 14, fontWeight: '600', color: '#fff' },
-  macroTarget: { fontSize: 12, color: '#444', marginTop: 2 },
+  input: { backgroundColor: '#F8F5EF', borderRadius: 13, borderWidth: 1, borderColor: '#E6DED0', paddingHorizontal: 14, paddingVertical: 10, fontSize: 20, fontWeight: '900', color: '#13231D', width: 90, textAlign: 'center' },
+  unit: { fontSize: 14, color: '#7F8B85', fontWeight: '700' },
+  saveBtn: { flex: 1, backgroundColor: '#13231D', borderRadius: 13, paddingVertical: 12, alignItems: 'center' },
+  savedBtn: { backgroundColor: '#20B486' },
+  saveBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '900' },
+  guideRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: '#F0EAE0' },
+  guideLabel: { fontSize: 14, color: '#536159', fontWeight: '700' },
+  guideCut: { fontSize: 14, color: '#13231D', fontWeight: '900' },
+  macroRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: '#F0EAE0' },
+  macroDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#20B486' },
+  macroName: { fontSize: 14, fontWeight: '900', color: '#13231D' },
+  macroTarget: { fontSize: 12, color: '#7F8B85', marginTop: 2, fontWeight: '600' },
   dangerRow: { paddingVertical: 13 },
-  dangerText: { fontSize: 15, color: '#aaa' },
-  divider: { height: 1, backgroundColor: '#222' },
-  footer: { textAlign: 'center', fontSize: 12, color: '#333', marginTop: 8 },
+  dangerText: { fontSize: 15, color: '#536159', fontWeight: '700' },
+  divider: { height: 1, backgroundColor: '#F0EAE0' },
+  footer: { textAlign: 'center', fontSize: 12, color: '#9A9387', marginTop: 8, fontWeight: '600' },
 });

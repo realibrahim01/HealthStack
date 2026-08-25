@@ -48,7 +48,7 @@ export default function WeekScreen() {
         }
       }
       setWeekData(data);
-    } catch (e) {}
+    } catch {}
   };
 
   const labels = [6,5,4,3,2,1,0].map(i => getDayLabel(i));
@@ -59,7 +59,7 @@ export default function WeekScreen() {
 
   return (
     <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor="#111" />
+      <StatusBar barStyle="dark-content" backgroundColor="#F7F3EA" />
       <ScrollView style={s.scroll} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
 
         <View style={s.header}>
@@ -71,19 +71,19 @@ export default function WeekScreen() {
         <View style={s.grid}>
           <View style={s.statCard}>
             <Text style={s.statLabel}>Avg / day</Text>
-            <Text style={s.statVal}>{avg || '—'}</Text>
+            <Text style={s.statVal}>{avg || '-'}</Text>
             <Text style={s.statUnit}>kcal</Text>
           </View>
           <View style={s.statCard}>
             <Text style={s.statLabel}>Total deficit</Text>
-            <Text style={[s.statVal, { color: deficit ? '#fff' : '#444' }]}>
-              {deficit ? deficit.toLocaleString() : '—'}
+            <Text style={[s.statVal, { color: deficit ? '#13231D' : '#B5AEA2' }]}>
+              {deficit ? deficit.toLocaleString() : '-'}
             </Text>
             <Text style={s.statUnit}>kcal under</Text>
           </View>
           <View style={s.statCard}>
             <Text style={s.statLabel}>On track</Text>
-            <Text style={[s.statVal, { color: onTrack ? '#fff' : '#444' }]}>
+            <Text style={[s.statVal, { color: onTrack ? '#13231D' : '#B5AEA2' }]}>
               {filled ? `${onTrack}/${filled}` : '—'}
             </Text>
             <Text style={s.statUnit}>days</Text>
@@ -103,15 +103,15 @@ export default function WeekScreen() {
             yAxisSuffix=""
             yAxisLabel=""
             chartConfig={{
-              backgroundColor: '#1a1a1a',
-              backgroundGradientFrom: '#1a1a1a',
-              backgroundGradientTo: '#1a1a1a',
+              backgroundColor: '#FFFFFF',
+              backgroundGradientFrom: '#FFFFFF',
+              backgroundGradientTo: '#FFFFFF',
               decimalPlaces: 0,
-              color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-              labelColor: () => '#555',
-              propsForBackgroundLines: { stroke: '#222' },
+              color: (opacity = 1) => `rgba(32, 180, 134, ${opacity})`,
+              labelColor: () => '#7F8B85',
+              propsForBackgroundLines: { stroke: '#ECE6DA' },
             }}
-            style={{ borderRadius: 12, marginLeft: -16 }}
+            style={{ borderRadius: 16, marginLeft: -16 }}
             showValuesOnTopOfBars
             fromZero
           />
@@ -126,17 +126,17 @@ export default function WeekScreen() {
             const label = getDayLabel(daysAgo);
             const isToday = daysAgo === 0;
             const pct = Math.min(100, Math.round((val / goal) * 100));
-            const color = val === 0 ? '#2a2a2a' : val > goal ? '#ff6b6b' : val > goal * 0.9 ? '#f0a500' : '#fff';
+            const color = val === 0 ? '#E6DED0' : val > goal ? '#D94841' : val > goal * 0.9 ? '#E29B27' : '#20B486';
             return (
               <View key={daysAgo} style={s.dayRow}>
-                <Text style={[s.dayLabel, isToday && { color: '#fff', fontWeight: '600' }]}>
+                <Text style={[s.dayLabel, isToday && { color: '#13231D', fontWeight: '900' }]}>
                   {isToday ? 'Today' : label}
                 </Text>
                 <View style={s.dayBarBg}>
                   <View style={[s.dayBarFill, { width: pct + '%', backgroundColor: color }]} />
                 </View>
-                <Text style={[s.dayVal, { color: val === 0 ? '#333' : '#fff' }]}>
-                  {val || '—'}
+                <Text style={[s.dayVal, { color: val === 0 ? '#B5AEA2' : '#13231D' }]}>
+                  {val || '-'}
                 </Text>
               </View>
             );
@@ -149,22 +149,22 @@ export default function WeekScreen() {
 }
 
 const s = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#111' },
-  scroll: { backgroundColor: '#111' },
+  safe: { flex: 1, backgroundColor: '#F7F3EA' },
+  scroll: { backgroundColor: '#F7F3EA' },
   header: { marginBottom: 20 },
-  dateText: { fontSize: 11, color: '#555', letterSpacing: 1, textTransform: 'uppercase' },
-  titleText: { fontSize: 24, fontWeight: '700', color: '#fff', marginTop: 2 },
+  dateText: { fontSize: 11, color: '#7F8B85', letterSpacing: 1, textTransform: 'uppercase', fontWeight: '700' },
+  titleText: { fontSize: 28, fontWeight: '900', color: '#13231D', marginTop: 2 },
   grid: { flexDirection: 'row', gap: 8, marginBottom: 12 },
-  statCard: { flex: 1, backgroundColor: '#1a1a1a', borderRadius: 16, padding: 14, borderWidth: 1, borderColor: '#2a2a2a', alignItems: 'center' },
-  statLabel: { fontSize: 10, color: '#555', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 },
-  statVal: { fontSize: 20, fontWeight: '700', color: '#fff' },
-  statUnit: { fontSize: 10, color: '#444', marginTop: 2 },
-  card: { backgroundColor: '#1a1a1a', borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#2a2a2a' },
-  cardTitle: { fontSize: 10, color: '#555', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 14 },
-  goalNote: { fontSize: 11, color: '#444', textAlign: 'center', marginTop: 8 },
+  statCard: { flex: 1, backgroundColor: '#FFFFFF', borderRadius: 18, padding: 14, borderWidth: 1, borderColor: '#E9E2D6', alignItems: 'center' },
+  statLabel: { fontSize: 10, color: '#7F8B85', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6, fontWeight: '800' },
+  statVal: { fontSize: 20, fontWeight: '900', color: '#13231D' },
+  statUnit: { fontSize: 10, color: '#8B958F', marginTop: 2, fontWeight: '600' },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#E9E2D6' },
+  cardTitle: { fontSize: 10, color: '#7F8B85', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 14, fontWeight: '800' },
+  goalNote: { fontSize: 11, color: '#7F8B85', textAlign: 'center', marginTop: 8, fontWeight: '700' },
   dayRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 10 },
-  dayLabel: { fontSize: 12, color: '#555', width: 40 },
-  dayBarBg: { flex: 1, height: 6, backgroundColor: '#222', borderRadius: 3, overflow: 'hidden' },
-  dayBarFill: { height: 6, borderRadius: 3 },
-  dayVal: { fontSize: 12, fontWeight: '600', width: 42, textAlign: 'right' },
+  dayLabel: { fontSize: 12, color: '#7F8B85', width: 40, fontWeight: '700' },
+  dayBarBg: { flex: 1, height: 8, backgroundColor: '#ECE6DA', borderRadius: 999, overflow: 'hidden' },
+  dayBarFill: { height: 8, borderRadius: 999 },
+  dayVal: { fontSize: 12, fontWeight: '800', width: 42, textAlign: 'right' },
 });
