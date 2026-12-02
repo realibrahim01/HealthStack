@@ -1,50 +1,53 @@
-# Welcome to your Expo app 👋
+# HealthStack
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**A calorie, macro and water tracker built around the food people in India actually eat.**
 
-## Get started
+Most calorie apps are full of foods you never eat and missing the ones you do. HealthStack ships with dal, roti, idli, sambar, rajma, paneer and soya chunks next to the fast-food orders everyone logs anyway, with macros per piece, per 100 g or per pack.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **Today:** search the food list, set a quantity, and log meals. See calories eaten and left, plus protein, carbs and fat.
+- **Water:** quick +/- logging against a 3,000 ml daily target.
+- **AI meal suggestions:** ideas that fit the calories you have left (Llama 3.3 70B via Groq).
+- **Week:** last 7 days of intake, average per day, total deficit and days on track.
+- **Settings:** daily calorie goal, a cut guide and macro targets, and buttons to clear today or reset everything.
+- **Private by default:** everything is stored on the phone with AsyncStorage. No account, no server.
 
-2. Start the app
+## Stack
 
-   ```bash
-   npx expo start
-   ```
+React Native 0.81 · Expo SDK 54 · Expo Router (file-based tabs) · TypeScript · AsyncStorage
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+git clone https://github.com/realibrahim01/HealthStack.git
+cd HealthStack
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Open it in Expo Go on your phone, or press `a` for an Android emulator.
 
-## Learn more
+### AI suggestions
 
-To learn more about developing your project with Expo, look at the following resources:
+The meal-suggestion call uses Groq's OpenAI-compatible API. Replace `YOUR_GROQ_API_KEY` in `app/(tabs)/index.tsx` with your key for local testing. Don't commit a real key; for anything you share, move the call behind a small backend or an environment variable.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project layout
 
-## Join the community
+```
+app/(tabs)/index.tsx    Today: food search, meal log, macros, water, AI suggestions
+app/(tabs)/week.tsx     Weekly progress
+app/(tabs)/explore.tsx  Settings: calorie goal, cut guide, macro targets, data reset
+components/, hooks/     Themed UI pieces from the Expo template
+```
 
-Join our community of developers creating universal apps.
+## Ideas next
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Custom foods and saved meals
+- Barcode scanning
+- Weekly chart instead of a list
+- Export to CSV
+
+---
+
+Built by [Ibrahim Shaikh](https://github.com/realibrahim01).
