@@ -53,7 +53,7 @@ export default function Today() {
 /** The logo made from your day: one bar per meal, as long as its share of the daily target. */
 function Stack({ day, me }: { day: Day; me: Me }) {
   const { date } = useDay();
-  const left = Math.round(me.kcal_target - day.stat.kcal);
+  const left = me.kcal_target - Math.round(day.stat.kcal);
   const totals = MEALS.map((m) => ({ m, kcal: day.entries.filter((e) => e.meal === m).reduce((s, e) => s + e.kcal, 0) }));
   // Scale to half the target (a very large meal), or to the biggest meal if it goes beyond that.
   const full = Math.max(me.kcal_target / 2, ...totals.map((t) => t.kcal));

@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import type { DB } from './db.ts';
 
 const kdf = promisify(scrypt) as (pw: string, salt: Buffer, len: number, o: object) => Promise<Buffer>;
-const COST = { N: 2 ** 17, r: 8, p: 1, maxmem: 256 * 1024 * 1024 }; // OWASP's scrypt recommendation
+const COST = { N: 2 ** 16, r: 8, p: 2, maxmem: 128 * 1024 * 1024 }; // OWASP's 64 MB scrypt option, so small servers cope
 export const SESSION_DAYS = 60;
 
 export async function hashPassword(pw: string) {

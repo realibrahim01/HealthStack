@@ -20,7 +20,7 @@ export default function TabLayout() {
       tabBarStyle: { backgroundColor: c.surface, borderColor: c.line, ...(wide ? { minWidth: 200, paddingTop: 24 } : { height: 62 + bottom, paddingTop: 4 }) },
     }}>
       {TABS.map(([name, title, icon]) => (
-        <Tabs.Screen key={name} name={name} options={{ title, tabBarIcon: ({ color, focused }) => <Ionicons size={22} name={focused ? icon : (`${icon}-outline` as IconName)} color={color} /> }} />
+        <Tabs.Screen key={name} name={name} options={{ title, tabBarAccessibilityLabel: title, tabBarIcon: ({ color, focused }) => <Ionicons size={22} name={focused ? icon : (`${icon}-outline` as IconName)} color={color} /> }} />
       ))}
     </Tabs>
   );
