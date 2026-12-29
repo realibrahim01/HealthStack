@@ -1,50 +1,59 @@
-# Welcome to your Expo app 👋
+# HealthStack
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Food, movement and weight in one place, on iOS, Android and the web. Every insight tells you which of your own days it came from.
 
-## Get started
+- **Food**: search 689 foods (Indian staples plus USDA data), describe a meal in plain words, create your own, copy yesterday. Calories, macros and 13 micronutrients, with a clear note when a food's data is incomplete.
+- **Move**: steps, workouts with sets and reps, weekly active minutes, estimated energy.
+- **Trends**: day, week, month and 3-month views, each compared with the period before. Every chart has a table view.
+- **Coach**: meal ideas and day plans that fit your targets, diet and foods to avoid. Optional AI chat.
+- **Your data**: export or delete everything from your profile.
 
-1. Install dependencies
+HealthStack gives general wellness information, not medical advice.
 
-   ```bash
-   npm install
-   ```
+## Run it
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Needs Node 24. Nothing else: without `DATABASE_URL`, the API uses an embedded Postgres in `server/.data`.
 
 ```bash
-npm run reset-project
+npm install && npm --prefix server install
+npm run api        # API on http://localhost:3000
+npm run web        # app on http://localhost:8081 (second terminal)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+For a phone on the same network, start the app with `EXPO_PUBLIC_API_URL=http://<your-computer-ip>:3000 npm start`.
 
-## Learn more
+## Check it
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run typecheck && npm run lint
+npm test           # server and shared logic, on embedded Postgres
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Set `TEST_DATABASE_URL` to run the same tests on a real Postgres. Use an empty database: tests create users in it.
 
-## Join the community
+## Deploy
 
-Join our community of developers creating universal apps.
+One container serves the API and the web app.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+docker build -t healthstack .
+docker run -p 3000:3000 -e DATABASE_URL=postgres://... healthstack
+```
+
+Or try the whole stack locally with `POSTGRES_PASSWORD=... docker compose up --build`. Migrations and food data load on start. `GET /healthz` checks the app and its database.
+
+Before going live:
+
+1. Use a managed Postgres with daily backups.
+2. Put it behind HTTPS (sign-in cookies are `Secure`) and set `TRUST_PROXY=1` so rate limits see real client addresses.
+3. Give it at least 512 MB of memory. Password hashing uses 64 MB per sign-in.
+4. Set `RESEND_API_KEY` and `MAIL_FROM` for password resets, and `AI_API_KEY` for chat. Both are optional and hidden in the app when unset.
+5. Publish a privacy policy. App stores require one for health data.
+
+For phones, set `EXPO_PUBLIC_API_URL` to the public URL and build with `npx eas-cli build`. All settings are in [.env.example](.env.example).
+
+## More
+
+- [Product: audience, research, roadmap](docs/PRODUCT.md)
+- [Architecture and decisions](docs/ARCHITECTURE.md)
+- [Security and privacy](docs/SECURITY.md)

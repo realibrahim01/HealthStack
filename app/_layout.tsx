@@ -1,89 +1,59 @@
+import { QueryClientProvider } from '@tanstack/react-query';
+import { SchibstedGrotesk_400Regular } from '@expo-google-fonts/schibsted-grotesk/400Regular';
+import { SchibstedGrotesk_500Medium } from '@expo-google-fonts/schibsted-grotesk/500Medium';
+import { SchibstedGrotesk_700Bold } from '@expo-google-fonts/schibsted-grotesk/700Bold';
+import { SchibstedGrotesk_800ExtraBold } from '@expo-google-fonts/schibsted-grotesk/800ExtraBold';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { View } from 'react-native';
+import { ToastHost } from '@/components/toast';
+import { Button, Logo, Txt } from '@/components/ui';
+import { queryClient, useMe } from '@/lib/api';
+import { DayProvider } from '@/lib/day';
+import { hero, space, useColors } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [splashDone, setSplashDone] = useState(false);
-
-  const bar1Width = useRef(new Animated.Value(0)).current;
-  const bar2Width = useRef(new Animated.Value(0)).current;
-  const bar3Width = useRef(new Animated.Value(0)).current;
-  const textOpacity = useRef(new Animated.Value(0)).current;
-  const tagOpacity = useRef(new Animated.Value(0)).current;
-  const screenOpacity = useRef(new Animated.Value(1)).current;
-
-  useEffect(() => {
-    SplashScreen.hideAsync();
-    Animated.sequence([
-      Animated.delay(400),
-      Animated.timing(bar1Width, { toValue: 140, duration: 450, useNativeDriver: false }),
-      Animated.timing(bar2Width, { toValue: 105, duration: 400, useNativeDriver: false }),
-      Animated.timing(bar3Width, { toValue: 65,  duration: 350, useNativeDriver: false }),
-      Animated.parallel([
-        Animated.timing(textOpacity, { toValue: 1, duration: 500, useNativeDriver: true }),
-        Animated.timing(tagOpacity,  { toValue: 1, duration: 700, useNativeDriver: true }),
-      ]),
-      Animated.delay(1000),
-      Animated.timing(screenOpacity, { toValue: 0, duration: 600, useNativeDriver: true }),
-    ]).start(() => setSplashDone(true));
-  }, [bar1Width, bar2Width, bar3Width, screenOpacity, tagOpacity, textOpacity]);
-
-  return (
-    <View style={{ flex: 1, backgroundColor: '#13231D' }}>
-      {!splashDone && (
-        <Animated.View style={[s.splash, { opacity: screenOpacity }]}>
-          <View style={s.barsWrap}>
-            <Animated.View style={[s.bar, { width: bar1Width, opacity: 1 }]} />
-            <Animated.View style={[s.bar, { width: bar2Width, opacity: 0.75 }]} />
-            <Animated.View style={[s.bar, { width: bar3Width, opacity: 0.45 }]} />
-          </View>
-
-          <Animated.Text style={[s.appName, { opacity: textOpacity }]}>
-            HealthStack
-          </Animated.Text>
-
-          <Animated.Text style={[s.tagline, { opacity: tagOpacity }]}>
-            Track. Improve. Thrive.
-          </Animated.Text>
-        </Animated.View>
-      )}
-
-      {splashDone && <Stack screenOptions={{ headerShown: false }} />}
-    </View>
-  );
+  return <QueryClientProvider client={queryClient}><DayProvider><Root /></DayProvider></QueryClientProvider>;
 }
 
-const s = StyleSheet.create({
-  splash: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#13231D',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  barsWrap: {
-    gap: 10,
-    marginBottom: 36,
-    alignItems: 'flex-start',
-  },
-  bar: {
-    height: 14,
-    borderRadius: 4,
-    backgroundColor: '#20B486',
-  },
-  appName: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: '#ffffff',
-    letterSpacing: 1,
-  },
-  tagline: {
-    fontSize: 13,
-    color: '#ffffff',
-    opacity: 0.4,
-    marginTop: 8,
-    letterSpacing: 0.5,
-  },
-});
+function Root() {
+  const c = useColors();
+  const [fonts, fontError] = useFonts({ SG400: SchibstedGrotesk_400Regular, SG500: SchibstedGrotesk_500Medium, SG700: SchibstedGrotesk_700Bold, SG800: SchibstedGrotesk_800ExtraBold });
+  const me = useMe();
+  const ready = fonts || !!fontError;
+  useEffect(() => { if (ready) SplashScreen.hideAsync(); }, [ready]);
+  if (!ready) return null;
+
+  if (me.data === undefined) {
+    return (
+      <View style={{ flex: 1, backgroundColor: hero.bg, alignItems: 'center', justifyContent: 'center', gap: space.xl, padding: space.xl }}>
+        <StatusBar style="light" />
+        <Logo size={1.6} />
+        {me.isError && <><Txt color={hero.ink} style={{ textAlign: 'center' }}>{me.error.message}</Txt><Button label="Try again" onPress={() => me.refetch()} /></>}
+      </View>
+    );
+  }
+  const signedIn = !!me.data;
+  const ready2 = signedIn && me.data!.onboarded;
+  return (
+    <>
+      <StatusBar style="auto" />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
+        <Stack.Protected guard={ready2}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="add-food" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="add-workout" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="profile" />
+        </Stack.Protected>
+        <Stack.Protected guard={signedIn && !ready2}><Stack.Screen name="onboarding" /></Stack.Protected>
+        <Stack.Protected guard={!signedIn}><Stack.Screen name="sign-in" /></Stack.Protected>
+      </Stack>
+      <ToastHost />
+    </>
+  );
+}

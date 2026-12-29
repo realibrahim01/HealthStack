@@ -1,0 +1,20 @@
+# Local production-like stack: POSTGRES_PASSWORD=... docker compose up --build
+services:
+  app:
+    build: .
+    ports: ["${PORT:-3000}:3000"]
+    environment:
+      DATABASE_URL: postgres://healthstack:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/healthstack
+      AI_API_KEY: ${AI_API_KEY:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+    depends_on: { db: { condition: service_healthy } }
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: healthstack, POSTGRES_DB: healthstack, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U healthstack"], interval: 3s, retries: 20 }
+    restart: unless-stopped
+volumes: { db: {} }
