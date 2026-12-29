@@ -3,6 +3,7 @@ import path from 'node:path';
 import { serve } from '@hono/node-server';
 import { getConnInfo } from '@hono/node-server/conninfo';
 import { serveStatic } from '@hono/node-server/serve-static';
+import { compress } from 'hono/compress';
 import { aiFromEnv } from './ai.ts';
 import { createApp, type Mailer } from './app.ts';
 import { openDb } from './db.ts';
@@ -35,6 +36,7 @@ const app = createApp({
 const dist = path.join(import.meta.dirname, '../dist');
 if (fs.existsSync(path.join(dist, 'index.html'))) {
   const root = path.relative(process.cwd(), dist) || '.';
+  app.use('/*', compress());
   app.use('/_expo/*', async (c, next) => { await next(); if (c.res.ok) c.header('cache-control', 'public, max-age=31536000, immutable'); });
   app.use('/*', serveStatic({ root }));
   app.get('/*', serveStatic({ root, path: 'index.html' }));
